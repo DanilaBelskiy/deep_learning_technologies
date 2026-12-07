@@ -25,3 +25,6 @@ part-time/lectures/*/*.pptx
 
 # инструменты лектора и ассистента, см. tools/README.md
 tools/
+
+pt01/*.txt
+pt02/*.txt
