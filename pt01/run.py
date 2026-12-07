@@ -149,16 +149,20 @@ def save_bpe(merges, initial_vocab, chars, words, tokens_bpe, example_words, fil
     for word in example_words:
         example_dict[word] = tokenize_word(word=word, tokens=tokens_bpe)
 
+    stats = {
+        "chars": len(chars),
+        "words": len(words),
+        "tokens_bpe": len(tokens_bpe),
+        "tokens_per_word": len(tokens_bpe) / len(words),
+        "compression_vs_chars": len(chars) / len(tokens_bpe),
+    }
+
     data = {
         "vocab_size": len(initial_vocab) + len(merges),
         "num_merges": len(merges),
         "merges": [list(pair) for pair in merges],
-        "chars": len(chars),
-        "words": len(words),
-        "tokens_bpe": len(tokens_bpe),
-        "tokens_per_word": len(tokens_bpe)/len(words),
-        "compression_vs_chars": len(chars)/len(tokens_bpe),
         "examples": example_dict,
+        "stats": stats,
     }
 
     with open(filename, "w", encoding="utf-8") as f:
@@ -177,11 +181,19 @@ def save_bigram(corpus, words, train_words, val_words, top20,
         "top20": top20,
         "perplexity": perplexity,
         "likelihood": likelihood,
-        "generations": generations,
+        "generation": generations,
     }
 
     with open(filename, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def list2str(arr):
+    result = ""
+    for word in arr:
+        result += word + " "
+    result = result.strip()
+    return result
 
 
 if __name__ == "__main__":
@@ -242,7 +254,7 @@ if __name__ == "__main__":
                 print(string[-1], end=' ')
                 string.append(model.generate(start_word=string[-1], T=temperature, seed=42))
 
-            generations.append({"temperature":temperature, "strat": start_word, "text": str(string)})
+            generations.append({"temperature":temperature, "start": start_word, "text": list2str(string)})
             print()
 
     print("\n", string)
@@ -257,8 +269,8 @@ if __name__ == "__main__":
     logprob_sentence, unseen_pairs_in_sentence = model.logprob(clear_sentence)
     logprob_shuffled, _ = model.logprob(shuffle_sentence)
 
-    likelihood["sentence"] = str(clear_sentence)
-    likelihood["shuffled"] = str(shuffle_sentence)
+    likelihood["sentence"] = list2str(clear_sentence)
+    likelihood["shuffled"] = list2str(shuffle_sentence)
     likelihood["alpha"] = 0.01
     likelihood["logprob_sentence"] = logprob_sentence
     likelihood["logprob_shuffled"] = logprob_shuffled
@@ -299,7 +311,7 @@ if __name__ == "__main__":
 
     merges = []
 
-    for iteration in range(1500):
+    for iteration in range(20):
 
         count_dict = {}
 
