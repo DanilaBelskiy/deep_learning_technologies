@@ -289,7 +289,7 @@ if __name__ == "__main__":
         current_perplexity = math.exp(-current_perplexity / len(test_words)-1)
         perplexity[a] = current_perplexity
 
-    save_bigram(corpus=target_url,
+    '''save_bigram(corpus=target_url,
                 words=main_words,
                 train_words=train_words,
                 val_words=test_words,
@@ -297,7 +297,7 @@ if __name__ == "__main__":
                 generations=generations,
                 likelihood=likelihood,
                 perplexity=perplexity,
-                filename="artifacts/bigram.json")
+                filename="artifacts/bigram.json")'''
 
     ''' --- 6 --- '''
     symbols = []
@@ -336,13 +336,13 @@ if __name__ == "__main__":
     print(merges)
     print(len(merges))
 
-    save_bpe(merges=merges,
+    '''save_bpe(merges=merges,
              initial_vocab=set(started_symbols),
              chars=started_symbols,
              words=main_words,
              tokens_bpe=symbols,
              example_words=["наполеон", "андрей", "сказала", "неудовольствие", "лошадь"],
-             filename="artifacts/bpe.json")
+             filename="artifacts/bpe.json")'''
 
     print(tokenize_word(word='наполенон', tokens=symbols))
     print(tokenize_word(word='неудовольствие', tokens=symbols))
