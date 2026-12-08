@@ -354,7 +354,7 @@ def compare_models(transformer, train_words, eval_words):
 
     for name, tokens, loss in (
         ("bigram", len(eval_words) - 1, bigram_loss),
-        ("tiny", -len(ids) - first_target, transformer_loss),
+        ("tiny", len(ids) - first_target, transformer_loss),
     ):
         average = loss / len(eval_words)
         result[name] = {

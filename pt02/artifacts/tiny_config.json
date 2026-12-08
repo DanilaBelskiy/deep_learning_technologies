@@ -13,6 +13,6 @@
   "train_tokens": 765271,
   "val_tokens": 84168,
   "bpe_merges": 1500,
-  "train_minutes": 0.4605223483333248,
+  "train_minutes": 0.469104466666613,
   "device": "cuda"
 }

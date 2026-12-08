@@ -8,7 +8,7 @@
     "alpha": 0.01
   },
   "tiny": {
-    "tokens": -3733,
+    "tokens": 3731,
     "nats_total": 15186.1879196167,
     "nats_per_word": 7.59309395980835,
     "ppl_per_word": 1984.4438148082613
